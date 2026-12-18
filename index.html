@@ -545,7 +545,7 @@ document.body.innerHTML='<div id="wrap">'+S.map((h,i)=>`<section class="tel" id=
 const MW=1440,MH=720,m=document.createElement('canvas');m.width=MW;m.height=MH;const mg=m.getContext('2d');mg.setTransform(4,0,0,4,0,24);
 SVET.forEach((o,k)=>{const n=k+1;mg.fillStyle=`rgb(${n&255},${n>>8},0)`;mg.fill(new Path2D(o.d))});
 const md=mg.getImageData(0,0,MW,MH).data;
-const cid=(la,lo)=>{const x=Math.floor((((lo+180)%360+360)%360)*4)%MW,y=Math.max(0,Math.min(MH-1,Math.floor((90-la)*4))),p=(y*MW+x)*4;if(md[p+3]<200)return -1;return md[p]+md[p+1]*256-1};
+const cid=(la,lo)=>{const x=Math.floor((((lo+180)%360+360)%360)*4)%MW,y=Math.max(0,Math.min(MH-1,Math.floor((90-la)*4))),p=(y*MW+x)*4;if(md[p+3]<200)return -1;const v=md[p]+md[p+1]*256-1;return v>=0&&v<SVET.length?v:-1};
 for(const c of document.querySelectorAll('.gl')){const N=c.width,z=+(c.dataset.z||1),R=N/2*z,hl=c.dataset.h||'',g=c.getContext('2d');
 const l0=c.dataset.l*Math.PI/180,f0=c.dataset.f*Math.PI/180,ids=new Int16Array(N*N),sh=new Float32Array(N*N),lat=new Float32Array(N*N);
 for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=(i+.5-N/2)/R,y=(N/2-j-.5)/R,r2=x*x+y*y,k=j*N+i;
@@ -749,7 +749,7 @@ let CIEL='EGY',VISIT=false;
 const ZM={};{const MW=1440,MH=720,m=document.createElement('canvas');m.width=MW;m.height=MH;const mg=m.getContext('2d');mg.setTransform(4,0,0,4,0,24);
  SVET.forEach((o,k)=>{const n=k+1;mg.fillStyle=`rgb(${n&255},${n>>8},0)`;mg.fill(new Path2D(o.d))});ZM.d=mg.getImageData(0,0,MW,MH).data;ZM.W=MW;ZM.H=MH}
 function zemCiel(c,K,LL,SET){const jeK=a=>SET?SET.includes(a):a==K;const N=c.width,g=c.getContext('2d'),im=g.createImageData(N,N),D=im.data,[lo0,la0]=LL||KRAJINY[K].ll,l0=lo0*Math.PI/180,f0=la0*Math.PI/180;
- const cid=(la,lo)=>{const x=Math.floor((((lo+180)%360+360)%360)*4)%ZM.W,y=Math.max(0,Math.min(ZM.H-1,Math.floor((90-la)*4))),p=(y*ZM.W+x)*4;if(ZM.d[p+3]<200)return -1;return ZM.d[p]+ZM.d[p+1]*256-1};
+ const cid=(la,lo)=>{const x=Math.floor((((lo+180)%360+360)%360)*4)%ZM.W,y=Math.max(0,Math.min(ZM.H-1,Math.floor((90-la)*4))),p=(y*ZM.W+x)*4;if(ZM.d[p+3]<200)return -1;const v=ZM.d[p]+ZM.d[p+1]*256-1;return v>=0&&v<SVET.length?v:-1};
  const ids=new Int16Array(N*N).fill(-2),R=N/2;
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=(i+.5-R)/R,y=(R-j-.5)/R,r2=x*x+y*y;if(r2>1)continue;const zz=Math.sqrt(1-r2),la=Math.asin(y*Math.cos(f0)+zz*Math.sin(f0)),lo=l0+Math.atan2(x,zz*Math.cos(f0)-y*Math.sin(f0));
   const id=cid(la*180/Math.PI,lo*180/Math.PI),k=j*N+i;ids[k]=id;const sh=.55+.45*(x*-.35+y*.45+zz*.8),p=k*4,lat=Math.abs(la*180/Math.PI);let col;
@@ -1271,7 +1271,7 @@ GV.addEventListener('pointermove',e=>{const o=gp.get(e.pointerId);if(!o)return;c
 GV.addEventListener('wheel',e=>{e.preventDefault();const b=GV.getBoundingClientRect(),r=gR();gZoom(e.deltaY<0?1.25:.8,(e.clientX-b.left)*r,(e.clientY-b.top)*r)},{passive:false});
 function mapaSvet(c,SET){const w=c.width,h=c.height,g=c.getContext('2d'),im=g.createImageData(w,h),D=im.data,ids=new Int16Array(w*h);
  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const lo=-180+(i+.5)*360/w,la=90-(j+.5)*180/h,x=Math.floor(((lo+180)%360)*4)%ZM.W,y=Math.max(0,Math.min(ZM.H-1,Math.floor((90-la)*4))),p=(y*ZM.W+x)*4,k=j*w+i;
-  let id=-1;if(ZM.d[p+3]>=200)id=ZM.d[p]+ZM.d[p+1]*256-1;ids[k]=id;
+  let id=-1;if(ZM.d[p+3]>=200)id=ZM.d[p]+ZM.d[p+1]*256-1;if(!(id>=0&&id<SVET.length))id=-1;ids[k]=id;
   const col=id<0?[16,38,88]:SET.includes(SVET[id].a)?[255,214,110]:[56,68,94],q=k*4;D[q]=col[0];D[q+1]=col[1];D[q+2]=col[2];D[q+3]=255}
  for(let j=1;j<h-1;j++)for(let i=1;i<w-1;i++){const k=j*w+i,id=ids[k];if(id<0||!SET.includes(SVET[id].a))continue;for(const q of [k-1,k+1,k-w,k+w]){const o=ids[q];if(o<0||!SET.includes(SVET[o].a)){const p=k*4;D[p]=255;D[p+1]=140;D[p+2]=40;break}}}
  g.putImageData(im,0,0)}
