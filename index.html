@@ -427,6 +427,21 @@ body.pcOn #s0 .rk-mesiac::before{display:none!important}
 body.pcOn .slnkoD{display:none!important}
 body.pcOn #s0 .logo-t{transform:translateX(calc(-1*var(--ex)))}
 body.pcOn #s0 .ikT,body.pcOn #s0 .chipT{transform:translateX(var(--ex))}
+
+.ogT{justify-content:center;align-items:center;text-align:center;gap:14px}
+.ogC{width:192px;height:144px;image-rendering:pixelated;filter:drop-shadow(0 0 16px rgba(255,200,80,.7));animation:bob 3.2s ease-in-out infinite}
+.ogB{margin:0;font:700 24px/1.25 Rubik,sans-serif;color:#ffb84d;padding:0 8px}
+.ogS{margin:0;font:500 18px/1.4 Rubik,sans-serif;color:#f4ead2;padding:0 10px}
+.ogK{display:flex;gap:12px;justify-content:center;width:100%}
+.ogK div{flex:1;background:#0d2a45;border:3px solid #39d0ff;padding:10px 4px;display:flex;flex-direction:column;gap:2px}
+.ogK b{font:700 30px 'Pixelify Sans',sans-serif;color:#ffd36a}.ogK span{font:500 15px Rubik;color:#bfefff}
+#s9 .ogSl{cursor:default}
+.prudD{inset:-540px!important;will-change:transform}
+#s9 .tipT{top:296px!important;z-index:20!important;width:max-content;max-width:94%;left:50%!important;right:auto!important;transform:translateX(-50%);padding:3px 10px;background:rgba(13,8,32,.82);border:2px solid #6a4320;animation:none!important;font-size:14px!important;color:#ffe08a}
+.ogN{margin:0;font:700 18px Rubik,sans-serif;color:#bfefff}
+.ogL{max-height:112px;overflow:auto;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:0 6px;width:100%}
+.ogL i{font:500 14px Rubik,sans-serif;font-style:normal;color:#f4ead2;background:#1a1033;border:2px solid #3d2a70;padding:2px 7px}
+#s9 .ogSl{cursor:pointer!important}
 .nocD{filter:none!important;z-index:1!important;pointer-events:none}
 #s0 .gl.mala{z-index:1!important;top:236px!important}
 .slnkoD{position:absolute!important;left:0;top:0;width:108px;height:108px;image-rendering:pixelated;z-index:0!important;filter:drop-shadow(0 0 18px #ffb84d) drop-shadow(0 0 40px rgba(255,138,61,.6));pointer-events:none}
@@ -1127,7 +1142,6 @@ nova('s14',`<div class="tabT"><p class="tt">SETTINGS</p>
  <div class="setR" data-a="zaloha"><span>Save my progress<small>Get a code to move your game to another phone</small></span><b>▶</b></div>
  <div class="setR" data-a="obnov"><span>Restore progress<small>Paste a code you saved before</small></span><b>▶</b></div>
  <div class="setR" data-a="privacy"><span>Privacy & contact</span><b>▶</b></div>
- <div class="setR" data-a="ideas"><span>Send an idea</span><b>▶</b></div>
  <div class="btn2T" data-a="home" style="margin-top:auto!important">◀ BACK</div><p class="verT">MAPOFKA v1.0</p></div>`);
 nova('s15',`<div class="tabT"><p class="tt">PRIVACY</p><div class="napT txt">
  <p><b>No account, no ads, no cookies.</b></p>
@@ -1223,15 +1237,15 @@ S3.insertAdjacentHTML('beforeend','<canvas class="zemT" width="560" height="560"
 [...S3.querySelectorAll('.mrakS i')].forEach((e,i)=>{e.style.cssText=`left:${(i*61)%380-60}px;top:${880+i*95}px;width:${170+(i%3)*70}px;height:${55+(i%2)*35}px`});
 $('#s0 .jaz').insertAdjacentHTML('afterend','<span class="chipT" data-a="scores"><svg viewBox="0 0 9 9" shape-rendering="crispEdges"><path fill="#ffd25a" d="M2 1h5v3h-1v1h-1v1h1v1h1v1h-5v-1h1v-1h1v-1h-1v-1h-1z"/><path fill="#ffb84d" d="M0 1h2v1h-1v1h1v1h-1v-1h-1zM7 1h2v2h-1v1h-1v-1h1v-1h-1z"/><path fill="#fff3c0" d="M3 2h1v2h-1z"/></svg><span class="chipTx"><small>SCORES</small><b class="allP">0</b></span></span>');
 $('#s0 .chipT').insertAdjacentHTML('beforebegin','<span class="ikT" data-a="rules" title="How to play">?</span><span class="ikT" data-a="settings" title="Settings"><svg viewBox="0 0 11 11" shape-rendering="crispEdges"><path fill="#bfefff" d="M4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1z"/></svg></span>');
-$('#s0 .dole').insertAdjacentHTML('afterend','<p class="ideaL" data-a="ideas">Got an idea for MAPOFKA? <u>Tell us ▶</u></p>');
+
 // zbierka: ťuknutie na suvenír = let do krajiny
 $('#s9').insertAdjacentHTML('beforeend','<p class="zbH"></p><div class="dispT"><p><i class="led"></i>NEXT MISSION <b class="dN"></b></p><p class="dL"></p></div><div class="polT"></div>');
 $('#s8').insertAdjacentHTML('beforeend','<p class="hutN"></p>');
 let chZb=-1;function obnovChalupu(){const S9=$('#s9');S9.querySelector('.dN').textContent=doPolnoci();const posl=STAV.hry[STAV.posl];S9.querySelector('.dL').textContent=posl?'LAST: '+KRAJINY[posl.K].n.toUpperCase()+' ✓':'NO MISSIONS YET';
- const n=STAV.zb.length;if(n==chZb)return;chZb=n;mapaSvet($('#s9 .zbG'),STAV.zb);S9.querySelector('.zbT b').textContent=n;S9.querySelector('.zbH').textContent=n+' of 195 souvenirs';$('#s8 .hutN').textContent=n+(n==1?' souvenir':' souvenirs');
- const slots=Math.max(9,Math.ceil((n+1)/3)*3),P=S9.querySelector('.polT');let html='';
- for(let i=0;i<slots;i+=3){html+='<div class="pl3">';for(let j=i;j<i+3;j++){const K=STAV.zb[j];html+=K?`<div class="sl3" data-a="fly" data-k2="${K}"><canvas width="24" height="18" data-k="${K}"></canvas><span>${KRAJINY[K].n}</span></div>`:'<div class="sl3 nic">?</div>'}html+='</div>'}
- P.innerHTML=html;P.querySelectorAll('canvas').forEach(c=>kresliSuvenir2(c.getContext('2d'),c.dataset.k))}
+ const n=STAV.zb.length,og=STAV.og?1:0;if(n+og*100==chZb)return;chZb=n+og*100;mapaSvet($('#s9 .zbG'),STAV.zb);S9.querySelector('.zbT b').textContent=n;S9.querySelector('.zbH').textContent=n+' of 195 souvenirs';$('#s8 .hutN').textContent=n+(n==1?' souvenir':' souvenirs');
+ const IT=(og?['OG']:[]).concat(STAV.zb),slots=Math.max(9,Math.ceil((IT.length+1)/3)*3),P=S9.querySelector('.polT');let html='';
+ for(let i=0;i<slots;i+=3){html+='<div class="pl3">';for(let j=i;j<i+3;j++){const K=IT[j];html+=K=='OG'?'<div class="sl3 ogSl" data-a="ogShow"><canvas width="24" height="18" data-og="1"></canvas><span>OG player</span></div>':K?`<div class="sl3" data-a="fly" data-k2="${K}"><canvas width="24" height="18" data-k="${K}"></canvas><span>${KRAJINY[K].n}</span></div>`:'<div class="sl3 nic">?</div>'}html+='</div>'}
+ P.innerHTML=html;P.querySelectorAll('canvas').forEach(c=>c.dataset.og?kresliOG(c.getContext('2d')):kresliSuvenir2(c.getContext('2d'),c.dataset.k))}
 
 $('#s9').insertAdjacentHTML('beforeend','<p class="tipT">Tap a souvenir to fly there again</p>');
 // --- veza a piliere az na zem + nocne svetla
@@ -1248,8 +1262,8 @@ $('#s9').insertAdjacentHTML('beforeend','<p class="tipT">Tap a souvenir to fly t
 const S0=$('#s0'),rk0=S0.querySelector('.rk-mesiac'),R1h=rk0.innerHTML;
 const od=document.createElement('div');od.className='odpD';S0.appendChild(od);
 const ST={ang:0,spd:0};let vrstvy=[];
-gsap.ticker.add((t,dt)=>{if(!vrstvy.length)vrstvy=[...document.querySelectorAll('.prudD')].map(e=>({e,tile:e.classList.contains('p2')?500:400,k:e.classList.contains('p2')?2:1,x:0,y:0}));
- const a=ST.ang*Math.PI/180,vx=-Math.sin(a),vy=Math.cos(a);for(const v of vrstvy){v.x=(v.x+vx*ST.spd*v.k*dt/1000)%v.tile;v.y=(v.y+vy*ST.spd*v.k*dt/1000)%v.tile;v.e.style.transform=`translate(${v.x}px,${v.y}px)`}});
+gsap.ticker.add((t,dt)=>{if(!vrstvy.length)vrstvy=[...document.querySelectorAll('.prudD')].map(e=>({e,p:e.closest('.tel'),tile:e.classList.contains('p2')?500:400,k:e.classList.contains('p2')?2:1,x:0,y:0}));
+ const a=ST.ang*Math.PI/180,vx=-Math.sin(a),vy=Math.cos(a);for(const v of vrstvy){if(v.p&&!v.p.classList.contains('on'))continue;v.x=(v.x+vx*ST.spd*v.k*dt/1000)%v.tile;v.y=(v.y+vy*ST.spd*v.k*dt/1000)%v.tile;v.e.style.transform=`translate(${v.x}px,${v.y}px)`}});
 
 // --- zemeguľa s nájdenými krajinami v chalupe
 
@@ -1271,7 +1285,7 @@ GV.addEventListener('pointermove',e=>{const o=gp.get(e.pointerId);if(!o)return;c
 GV.addEventListener('wheel',e=>{e.preventDefault();const b=GV.getBoundingClientRect(),r=gR();gZoom(e.deltaY<0?1.25:.8,(e.clientX-b.left)*r,(e.clientY-b.top)*r)},{passive:false});
 function mapaSvet(c,SET){const w=c.width,h=c.height,g=c.getContext('2d'),im=g.createImageData(w,h),D=im.data,ids=new Int16Array(w*h);
  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const lo=-180+(i+.5)*360/w,la=90-(j+.5)*180/h,x=Math.floor(((lo+180)%360)*4)%ZM.W,y=Math.max(0,Math.min(ZM.H-1,Math.floor((90-la)*4))),p=(y*ZM.W+x)*4,k=j*w+i;
-  let id=-1;if(ZM.d[p+3]>=200)id=ZM.d[p]+ZM.d[p+1]*256-1;if(!(id>=0&&id<SVET.length))id=-1;ids[k]=id;
+  let id=-1;if(ZM.d[p+3]>=200){id=ZM.d[p]+ZM.d[p+1]*256-1;if(id<0||id>=SVET.length)id=-1}ids[k]=id;
   const col=id<0?[16,38,88]:SET.includes(SVET[id].a)?[255,214,110]:[56,68,94],q=k*4;D[q]=col[0];D[q+1]=col[1];D[q+2]=col[2];D[q+3]=255}
  for(let j=1;j<h-1;j++)for(let i=1;i<w-1;i++){const k=j*w+i,id=ids[k];if(id<0||!SET.includes(SVET[id].a))continue;for(const q of [k-1,k+1,k-w,k+w]){const o=ids[q];if(o<0||!SET.includes(SVET[o].a)){const p=k*4;D[p]=255;D[p+1]=140;D[p+2]=40;break}}}
  g.putImageData(im,0,0)}
@@ -1288,7 +1302,7 @@ function ulozStav(){try{localStorage.setItem(ST_KEY,JSON.stringify(STAV))}catch(
 function seriaTeraz(){const d=dnesD();return STAV.posl>=d-1?STAV.seria:0}
 function zapisHru(cas){const d=dnesD();if(STAV.hry[d])return;STAV.hry[d]={K:CIEL,p:pts,t:Math.round(cas),k:kPokus,b:bq.map(x=>x.b[0])};
  if(!STAV.zb.includes(CIEL))STAV.zb.push(CIEL);STAV.seria=STAV.posl==d-1?STAV.seria+1:1;STAV.posl=d;STAV.najSeria=Math.max(STAV.najSeria,STAV.seria);ulozStav();udalost('vyhra');udalost('krajina-'+CIEL)}
-function sucet(od){return Object.entries(STAV.hry).filter(([d])=>+d>=od).reduce((a,[,h])=>a+h.p,0)}
+function sucet(od){return Object.entries(STAV.hry).filter(([d])=>+d>=od).reduce((a,[,h])=>a+h.p,0)+(od<=-1e9?(+STAV.bonus||0):0)}
 function udalost(n){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'world-'+n,title:n,event:true})}catch(e){}}
 function doPolnoci(){const n=new Date(),m=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()+1),x=Math.max(0,Math.floor((m-n)/1000));return [x/3600|0,(x/60|0)%60,x%60].map(v=>String(v).padStart(2,'0')).join(':')}
 
@@ -1353,7 +1367,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-o
  else if(a=='globe')globOtvor();else if(a=='globeX')globZavri();else if(a=='zin')gZoom(1.6,175,115);else if(a=='zout')gZoom(1/1.6,175,115);else if(a=='zrst'){gk=1;gx=0;gy=0;gApply()}
  else if(a=='next'){qi++;otazka()}
  else if(a=='land')finale();
- else if(a=='hut')ukaz(8);else if(a=='inside')ukaz(9);else if(a=='flag')ukaz(10);else if(a=='home')ukaz(0);
+ else if(a=='ogOk')ukaz(ogBack);else if(a=='ogShow'){ogBack=9;ogRender();ukaz(18)}else if(a=='hut')ukaz(8);else if(a=='inside')ukaz(9);else if(a=='flag')ukaz(10);else if(a=='home')ukaz(0);
  else if(a=='again'){stop('let');ukaz(0)}
  else if(a=='scores'){predTab=cur;tabulka(0);ukaz(11)}else if(a=='tab'){tabulka(+t.dataset.t)}else if(a=='ideas'){predTab=cur;ukaz(12)}else if(a=='spat'){ukaz(predTab)}else if(a=='form'){e.preventDefault();const u=window.FORM_URL;if(u)window.open(u,'_blank','noopener');else{t.textContent='FORM LINK COMING SOON';}}
  else if(a=='fly'){letNavsteva(t.dataset.k2)}
@@ -1430,7 +1444,23 @@ setTimeout(kometa,2500);
    D[p+3]=255}
   zx.putImageData(img,0,0)}
  requestAnimationFrame(krok)})();
+
+// ---- OG BONUS pre hráčov slovenskej MAPOFKY (číta len 'mapofka-stat', nič nemení ani nemaže) ----
+const OG_PTS=500,OG_PREVIEW=/claude|anthropic/i.test(location.hostname);
+function ogOkresy(){try{const t=JSON.parse(localStorage.getItem('mapofka-stat')||'null');const a=t&&Array.isArray(t.najdene)?t.najdene:[];return [...new Set(a.filter(x=>typeof x=='string'&&x.length>0&&x.length<=40))].slice(0,79)}catch(e){return []}}
+function jeOG(){try{const t=JSON.parse(localStorage.getItem('mapofka-stat')||'null');return !!(t&&typeof t=='object'&&(+t.hrane>=1||+t.vyhry>=1))}catch(e){return false}}
+function kresliOG(p){p.clearRect(0,0,24,18);const R=(x,y,w,h,c)=>{p.fillStyle=c;p.fillRect(x,y,w,h)};
+ R(8,0,3,6,'#e0483e');R(13,0,3,6,'#2f6bff');R(11,0,2,6,'#fff');
+ R(6,5,12,1,'#a8571a');R(5,6,14,10,'#a8571a');R(6,5,12,12,'#a8571a');R(7,6,10,10,'#ffd36a');R(8,7,8,8,'#ffb84d');
+ R(9,9,6,4,'#fff');R(8,10,1,2,'#fff');R(15,10,1,2,'#fff');R(10,8,4,1,'#fff');R(10,12,4,2,'#3a2a5a');R(11,11,1,1,'#fff');R(13,11,1,1,'#fff')}
+nova('s18',`<div class="tabT ogT"><p class="tt">WELCOME BACK!</p><canvas class="ogC" width="24" height="18"></canvas><p class="ogB">“Welcome back, first of the shepherds!”</p><p class="ogS">You played the very first MAPOFKA. Thank you for being here from the start.</p><p class="ogN"></p><div class="ogL"></div><div class="ogK"><div><b>+500</b><span>bonus points</span></div><div><b>OG</b><span>player souvenir</span></div></div><div class="btn" data-a="ogOk">CONTINUE ▶</div></div>`);
+kresliOG($('#s18 .ogC').getContext('2d'));
+const OG_DEMO=['Bratislava I','Komárno','Poprad','Banská Bystrica','Snina','Žilina','Nitra','Prešov','Košice I','Trenčín','Levice','Martin'];
+let ogBack=0;function ogRender(){const L=STAV.ogO||[];$('#s18 .ogN').textContent=L.length?'You found '+L.length+(L.length==1?' district':' districts')+' in the first game':'';const bx=$('#s18 .ogL');bx.textContent='';L.forEach(n=>{const i=document.createElement('i');i.textContent=n;bx.appendChild(i)});$('#s18 .ogK div:first-child b').textContent='+'+(STAV.bonus||0)}
+function ogCheck(){if((jeOG()||OG_PREVIEW)&&!STAV.og){STAV.og=1;const L=jeOG()?ogOkresy():OG_DEMO;STAV.ogO=L;STAV.bonus=OG_PTS+10*L.length;ulozStav();chZb=-1;obnovUvod();obnovChalupu()}ogRender();
+ if(STAV.og&&(!STAV.ogVidel||OG_PREVIEW)){STAV.ogVidel=1;ulozStav();setTimeout(()=>ukaz(18),400)}}
 obnovUvod();obnovChalupu();ukaz(0);nastUloz();if(!localStorage.getItem('mapofka-videl'))setTimeout(()=>pravidla(0),700);
+ogCheck();
 if(STATS_URL&&/^https?:$/.test(location.protocol)&&!/claude|localhost|127\.0\.0\.1|anthropic/i.test(location.hostname)){const sc=document.createElement('script');sc.async=true;sc.dataset.goatcounter=STATS_URL;sc.src='https://gc.zgo.at/count.js';document.head.appendChild(sc)}
 })();
 </script></body></html>
