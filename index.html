@@ -451,6 +451,10 @@ body.pcOn #s0 .ikT,body.pcOn #s0 .chipT{transform:translateX(var(--ex))}
 .gl.priblizenie2{animation:zoom 2.4s ease-out}
 @keyframes zoom{from{transform:scale(.5)}}
 </style></head><body>
+<script>/* zachytenie chyby: ak sa hra nespusti, ukaze dovod namiesto prazdnej obrazovky */
+window.__chyby=[];addEventListener('error',function(e){__chyby.push((e.message||'chyba')+' @'+String(e.filename||'').split('/').pop()+':'+e.lineno+':'+e.colno)});
+addEventListener('unhandledrejection',function(e){__chyby.push('promise: '+(e.reason&&e.reason.message||e.reason))});
+addEventListener('load',function(){setTimeout(function(){if(document.querySelector('#wrap .tel.on'))return;var d=document.createElement('div');d.style.cssText='position:fixed;left:10px;right:10px;top:30%;z-index:99999;background:#1a1033;color:#f4ead2;border:3px solid #ffb84d;padding:14px;font:14px/1.4 Rubik,sans-serif;word-break:break-word';d.textContent='MAPOFKA sa nespustila. Pošli nám prosím snímku tejto správy: '+(__chyby.join(' | ')||'bez chyby')+' | '+navigator.userAgent;document.body.appendChild(d)},1500)});</script>
 <script src="ikonky.js"></script><script src="ovca.js"></script><script src="svet.js"></script>
 <script>
 function zloz(W,H,vrstvy){const g=Array.from({length:H},()=>Array(W).fill('.'));for(const[r,ox,oy]of vrstvy)r.forEach((row,j)=>[...row].forEach((c,i)=>{if(c!=='.'&&g[oy+j]&&g[oy+j][ox+i]!==undefined)g[oy+j][ox+i]=c}));return g.map(r=>r.join(''))}
