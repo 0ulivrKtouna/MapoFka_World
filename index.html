@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>MAPOFKA – World</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><title>MAPOFKA – World</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Rubik:wght@400;500;700&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--t:#0d0820;--f:#1a1033;--f2:#221544;--o:#3d2a70;--j:#ffb84d;--jt:#a8571a;--r:#e0483e;--x:#f4ead2;--m:#d9cdf2;--z:#2f6a3a;--zo:#4a8f4f;--a:#2b2238;--p:'Pixelify Sans',monospace}
@@ -68,6 +68,7 @@ body{background:#05030d;font-family:Rubik,sans-serif;color:var(--x);display:flex
 .dole{display:flex;flex-direction:column;gap:10px}.tien{text-shadow:0 2px 3px #000;color:#fff}
 
 body{display:block!important;padding:0!important;width:auto!important;background:#05030d;overflow:hidden;height:100vh}
+html,body{overflow:hidden!important;overscroll-behavior:none;position:fixed;inset:0;width:100%!important;height:100%!important}
 #wrap{position:absolute;left:50%;top:50%;width:390px;height:844px;transform-origin:center}
 #wrap .tel{position:absolute!important;left:0;top:0;display:flex;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
 #wrap .tel.on{opacity:1;visibility:visible;transition:opacity .5s ease,visibility 0s}
@@ -408,23 +409,25 @@ body.pcOn .pcR{right:36px}
 .pcK:last-child{border-bottom:0}.pcK span{color:#d9cdf2;font-size:16px}.pcK b{font:700 24px 'Pixelify Sans',sans-serif;color:#ffb84d}
 .pcN.on b{color:#4ade80}
 html,body{background:#05030f!important}
-body.pcOn::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-color:#0d0820;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#ffe08a 1px,transparent 1.5px),radial-gradient(#9fc3dd 1.2px,transparent 1.7px),radial-gradient(ellipse at 12% 30%,rgba(120,70,190,.30),transparent 50%),radial-gradient(ellipse at 88% 24%,rgba(50,110,200,.22),transparent 50%),radial-gradient(ellipse at 6% 58%,rgba(255,150,60,.16),transparent 40%);background-size:53px 47px,71px 89px,97px 61px,100% 100%,100% 100%,100% 100%;background-position:7px 11px,31px 5px,13px 37px,0 0,0 0,0 0;opacity:1;animation:drift 120s linear infinite}
+body.fullBg::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-color:#0d0820;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#ffe08a 1px,transparent 1.5px),radial-gradient(#9fc3dd 1.2px,transparent 1.7px),radial-gradient(ellipse at 12% 30%,rgba(120,70,190,.30),transparent 50%),radial-gradient(ellipse at 88% 24%,rgba(50,110,200,.22),transparent 50%),radial-gradient(ellipse at 6% 58%,rgba(255,150,60,.16),transparent 40%);background-size:53px 47px,71px 89px,97px 61px,100% 100%,100% 100%,100% 100%;background-position:7px 11px,31px 5px,13px 37px,0 0,0 0,0 0;opacity:1;animation:drift 120s linear infinite}
 
 html{background:#0d0820!important}body{background:transparent!important}
 .pcMoon{display:none}
-body.pcOn .pcMoon{display:block;position:fixed;z-index:0;pointer-events:none;left:-25%;width:150%;bottom:-20vh;height:calc(var(--ww)*.62);border-radius:50% 50% 0 0/100% 100% 0 0;background:radial-gradient(ellipse 60px 18px at 12% 38%,rgba(40,38,60,.55),transparent 70%),radial-gradient(ellipse 80px 22px at 78% 30%,rgba(40,38,60,.5),transparent 70%),radial-gradient(ellipse 50px 14px at 30% 62%,rgba(40,38,60,.5),transparent 70%),radial-gradient(ellipse 70px 18px at 90% 66%,rgba(40,38,60,.5),transparent 70%),linear-gradient(#cbcad4 0,#a9a8ba 8px,#7d7b93 40px,#575470 140px,#2a2742 100%);box-shadow:inset 0 3px 0 #e6e5ee}
-body.pcOn #wrap,body.pcOn #s0.tel{overflow:visible!important}
-body.pcOn .tel:not(#s0){clip-path:inset(0)}
+body.fullBg .pcMoon{display:block;position:fixed;z-index:0;pointer-events:none;left:-25%;width:150%;bottom:-20vh;height:calc(var(--ww)*.62);border-radius:50% 50% 0 0/100% 100% 0 0;background:radial-gradient(ellipse 60px 18px at 12% 38%,rgba(40,38,60,.55),transparent 70%),radial-gradient(ellipse 80px 22px at 78% 30%,rgba(40,38,60,.5),transparent 70%),radial-gradient(ellipse 50px 14px at 30% 62%,rgba(40,38,60,.5),transparent 70%),radial-gradient(ellipse 70px 18px at 90% 66%,rgba(40,38,60,.5),transparent 70%),linear-gradient(#cbcad4 0,#a9a8ba 8px,#7d7b93 40px,#575470 140px,#2a2742 100%);box-shadow:inset 0 3px 0 #e6e5ee}
+body.fullBg #wrap,body.fullBg #s0.tel{overflow:visible!important}
+body.fullBg .tel{background:transparent!important}
+body:not([data-scr="0"]) .pcMoon{display:none!important}
+body.fullBg .tel:not(#s0){clip-path:inset(0)}
 body.pcOn #s0 .logoC{transform:scale(1.95);transform-origin:50% 40%}
 body.pcOn #s0 p.sub{margin-top:40px!important}
 body.pcOn #s0 .gl.mala{translate:105px 22px}
 body.pcOn #s0 .ovca-mesiac{translate:70px -6px}
-body.pcOn #s0.tel{background:transparent!important}
-body.pcOn #wrap{box-shadow:none!important}
-body.pcOn #s0 .hviezdy{display:none!important}
+body.fullBg #s0.tel{background:transparent!important}
+body.fullBg #wrap{box-shadow:none!important}
+body.fullBg #s0 .hviezdy{display:none!important}
 
-body.pcOn #s0 .rk-mesiac::before{display:none!important}
-body.pcOn .slnkoD{display:none!important}
+body.fullBg #s0 .rk-mesiac::before{display:none!important}
+body.fullBg .slnkoD{display:none!important}
 body.pcOn #s0 .logo-t{transform:translateX(calc(-1*var(--ex)))}
 body.pcOn #s0 .ikT,body.pcOn #s0 .chipT{transform:translateX(var(--ex))}
 
@@ -466,6 +469,15 @@ body.pcOn #s0 .ikT,body.pcOn #s0 .chipT{transform:translateX(var(--ex))}
 .gl.priblizenie2{animation:zoom 2.4s ease-out}
 @keyframes zoom{from{transform:scale(.5)}}
 </style></head><body>
+<script>/* prenos postupu zo starej adresy mapofka.netlify.app (jednorazovo, potom hash zmaze) */
+(function(){var m=/^#prenos=(.*)$/.exec(location.hash||'');if(!m)return;try{var d=JSON.parse(decodeURIComponent(m[1]));
+var ok=function(k){return typeof d[k]=='string'&&d[k].length<20000};
+if(ok('mapofka-stat')&&localStorage.getItem('mapofka-stat')==null)localStorage.setItem('mapofka-stat',d['mapofka-stat']);
+if(ok('mapofka-videl')&&localStorage.getItem('mapofka-videl')==null)localStorage.setItem('mapofka-videl',d['mapofka-videl']);
+if(ok('mapofka-world')){var n=JSON.parse(d['mapofka-world']),s=null;try{s=JSON.parse(localStorage.getItem('mapofka-world'))}catch(e){}
+ var poc=function(x){return x&&x.hry&&typeof x.hry=='object'?Object.keys(x.hry).length:-1};
+ if(n&&typeof n=='object'&&n.hry&&Array.isArray(n.zb)&&poc(n)>poc(s))localStorage.setItem('mapofka-world',d['mapofka-world'])}
+}catch(e){}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();</script>
 <script>/* zachytenie chyby: ak sa hra nespusti, ukaze dovod namiesto prazdnej obrazovky */
 window.__chyby=[];addEventListener('error',function(e){__chyby.push((e.message||'chyba')+' @'+String(e.filename||'').split('/').pop()+':'+e.lineno+':'+e.colno)});
 addEventListener('unhandledrejection',function(e){__chyby.push('promise: '+(e.reason&&e.reason.message||e.reason))});
@@ -702,7 +714,7 @@ let zvuk=false,qi=0,ok=[],pts=0,t0=0,tStart=0,pokus=0,timer=null,tLet=null;
 const $=s=>document.querySelector(s);
 const wrap=$('#wrap');
 const PC_LAYOUT=false; // PC rozloženie je hotové, ale vypnuté (spúšťame mobil); zapnúť = true
-function fit(){const s=Math.min(innerWidth/390,innerHeight/844);wrap.style.transform=`translate(-50%,-50%) scale(${s})`;document.documentElement.style.setProperty('--ww',(390*s)+'px');document.documentElement.style.setProperty('--ex',(((innerWidth-390*s)/2-36)/s)+'px');document.body.classList.toggle('pcOn',PC_LAYOUT&&innerWidth>390*s+2*340)}
+function fit(){const s=Math.min(innerWidth/390,innerHeight/844);wrap.style.transform=`translate(-50%,-50%) scale(${s})`;document.documentElement.style.setProperty('--ww',(390*s)+'px');document.documentElement.style.setProperty('--ex',(((innerWidth-390*s)/2-36)/s)+'px');document.body.classList.add('fullBg');document.body.classList.toggle('pcOn',PC_LAYOUT&&innerWidth>390*s+2*340)}
 addEventListener('resize',fit);fit();
 const A={};
 const hraj=k=>{if(!zvuk)return;try{A[k].currentTime=0;A[k].play()}catch(e){}};
@@ -711,7 +723,7 @@ let ac;function pip(f,d=.08,typ='square',v=.08){if(!zvuk)return;ac=ac||new Audio
 const dobre=()=>{pip(660,.08);setTimeout(()=>pip(990,.12),80)},zle=()=>pip(140,.25,'sawtooth',.06),boostZ=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>pip(f,.1),i*60));
 $('#zvuk').onclick=()=>{zvuk=!zvuk;$('#zvuk').textContent=zvuk?'SOUND ON':'SOUND OFF';if(!zvuk)Object.values(A).forEach(a=>a.pause());else if(cur==3||cur==4)A.let.play()};
 let cur=0;
-function ukaz(i){document.querySelectorAll('#wrap .tel').forEach(s=>s.classList.remove('on'));const s=$('#s'+i);s.classList.add('on');
+function ukaz(i){document.body.dataset.scr=i;document.querySelectorAll('#wrap .tel').forEach(s=>s.classList.remove('on'));const s=$('#s'+i);s.classList.add('on');
  // restart CSS animations
  s.querySelectorAll('*').forEach(e=>{if(e.classList.contains('prudD')||e.classList.contains('mala2'))return;if(getComputedStyle(e).animationName!='none'){e.style.animation='none';e.offsetHeight;e.style.animation=''}});cur=i}
 // --- flight screen setup
