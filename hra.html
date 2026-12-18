@@ -406,6 +406,7 @@ body.pcOn .pcS span,body.pcOn .pcP p:not(.pcT){font-size:22px}
 body.pcOn .pcK{padding:15px 0}body.pcOn .pcK span{font-size:21px}body.pcOn .pcK b{font-size:32px}
 body.pcOn .ruleO{box-shadow:0 0 0 4000px rgba(5,2,15,.72)}
 body.pcOn .pcP{font-size:clamp(17px,1.6vw,21px)}body.pcOn .pcS span,body.pcOn .pcP p:not(.pcT){font-size:clamp(17px,1.6vw,22px)}body.pcOn .pcK span{font-size:clamp(16px,1.5vw,21px)}body.pcOn .pcK b{font-size:clamp(22px,2.2vw,32px);white-space:nowrap}
+body.landOn #bgD,body.landOn #bgS,body.landOn .pcMoon,body.landOn .slnkoD,body.landOn .kometaD{display:none!important}body.landOn.fullBg::before{opacity:0}
 body.pcOn #s0{overflow:visible!important;background:transparent!important}
 body.pcOn .pcL{left:36px}
 body.pcOn .pcR{right:36px}
@@ -1481,4 +1482,16 @@ obnovUvod();obnovChalupu();ukaz(0);nastUloz();if(!localStorage.getItem('mapofka-
 ogCheck();
 if(STATS_URL&&/^https?:$/.test(location.protocol)&&!/claude|localhost|127\.0\.0\.1|anthropic/i.test(location.hostname)){const sc=document.createElement('script');sc.async=true;sc.dataset.goatcounter=STATS_URL;sc.src='https://gc.zgo.at/count.js';document.head.appendChild(sc)}
 })();
-</script></body></html>
+</script><script>/* PC: pristátie cez celú obrazovku */
+(function(){try{const S=document.querySelector('#s7');if(!S)return;
+const bg=document.createElement('div');bg.id='landBg';bg.style.cssText='position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .5s ease';document.body.insertBefore(bg,document.body.firstChild);
+function farba(){if(!document.body.classList.contains('pcOn')||!S.classList.contains('on')){bg.style.opacity=0;document.body.classList.remove('landOn');return}
+const cv=S.querySelector('.pustT'),sc=S.querySelector('.scenaT');if(!cv||!sc)return;
+const r=cv.getBoundingClientRect();if(r.height<50)return;
+try{const x=cv.getContext('2d').getImageData(0,0,2,cv.height).data,st=[];
+for(let y=0;y<cv.height;y+=3){const i=y*8;st.push('rgb('+x[i]+','+x[i+1]+','+x[i+2]+') '+Math.round(r.top+y/cv.height*r.height)+'px')}
+const j=(cv.height-1)*8;st.push('rgb('+x[j]+','+x[j+1]+','+x[j+2]+') '+Math.round(r.bottom)+'px');
+bg.style.background='linear-gradient(to bottom,'+st.join(',')+')';bg.style.backgroundColor='rgb('+x[j]+','+x[j+1]+','+x[j+2]+')';bg.style.opacity=1;document.body.classList.add('landOn')}catch(e){bg.style.opacity=0;document.body.classList.remove('landOn')}}
+new MutationObserver(()=>setTimeout(farba,60)).observe(S,{attributes:true,attributeFilter:['class']});window.addEventListener('resize',()=>setTimeout(farba,100));
+}catch(e){}})();</script>
+</body></html>
