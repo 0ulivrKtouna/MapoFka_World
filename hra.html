@@ -415,6 +415,10 @@ body.pcOn #wrap .moz div,body.pcOn #wrap .krajiny>div:not(.navrhD):not(.zleD){fo
 body.pcOn .vstupD{min-height:68px}body.pcOn .vstupD input{font-size:26px!important}
 body.pcOn .navrhD span{min-height:58px;font-size:23px!important}
 @media(min-width:1200px){body.pcOn #wrap #s3.tel{width:640px;left:-125px}body.pcOn #s3 .rk-let{margin-left:125px}}
+body:not(.pcOn) #s7{overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-width:none}body:not(.pcOn) #s7::-webkit-scrollbar{display:none}#s7 .zemT{position:absolute;left:0;top:844px;width:390px;height:260px;pointer-events:none}body.pcOn #s7 .zemT{display:none}
+body.pcOn .mesiac{left:calc((390px - var(--pcmw,790px))/2)!important;right:auto!important;width:var(--pcmw,790px)!important;height:var(--pcmw,790px)!important;background-size:100% 100%!important}
+body.landOn #s7{background:transparent!important}body.landOn #s7 .scenaT,body.landOn #s7 .pustT{box-shadow:none!important;outline:0!important;border:0!important}
+body.landOn #s7 .pustT{left:-2px!important;width:394px!important}
 body.pcOn #s0{overflow:visible!important;background:transparent!important}
 body.pcOn .pcL{left:36px}
 body.pcOn .pcR{right:36px}
@@ -468,7 +472,7 @@ body.pcOn #s0 .ikT,body.pcOn #s0 .chipT{transform:translateX(var(--ex))}
 .nocD{filter:none!important;z-index:1!important;pointer-events:none}
 #s0 .gl.mala{z-index:1!important;top:236px!important}
 .slnkoD{position:absolute!important;left:0;top:0;width:108px;height:108px;image-rendering:pixelated;z-index:0!important;filter:drop-shadow(0 0 18px #ffb84d) drop-shadow(0 0 40px rgba(255,138,61,.6));pointer-events:none}
-.oblD{position:absolute!important;inset:-1000px -600px;z-index:0!important;pointer-events:none}
+.oblD{position:absolute!important;inset:-1000px -2200px;z-index:0!important;pointer-events:none}
 #s0 .mesiac{z-index:0!important}
 
 #s4 .karta,#s4 .krajiny,#s4 .btn,#s4 .stopy,#s4 .lista{transition:opacity .6s,transform .6s}
@@ -1433,9 +1437,10 @@ document.querySelectorAll('.hviezdy').forEach(e=>{e.style.backgroundImage=`url($
 document.querySelectorAll('.prudD').forEach(e=>{const p2=e.classList.contains('p2');e.style.backgroundImage=`url(${p2?TEX.near:TEX.far})`;e.style.backgroundSize=p2?'500px 500px':'400px 400px';e.style.backgroundPosition='0 0'});
 document.querySelectorAll('.tel').forEach(t=>{const m=document.createElement('div');m.className='blikD';t.prepend(m)});
 {const h=document.createElement('div');h.className='hviezdy';h.style.backgroundImage=`url(${TEX.far})`;h.style.backgroundSize='400px 400px';h.style.animation='drift 120s linear infinite';$('#s8').prepend(h)}
+function PCX(){const w=document.querySelector('#wrap');return document.body.classList.contains('pcOn')&&w?Math.max(0,(innerWidth/(w.getBoundingClientRect().width/390)-390)/2):0}
 function kometa(){const sc=document.querySelector('#wrap .tel.on');if(sc&&(cur===0||cur===3||cur===8)){const k=document.createElement('div');k.className='kometaD';const bl=sc.querySelector('.blikD');bl.after(k);
-  const y0=40+Math.random()*300,zlava=Math.random()<.5,ang=zlava?18+Math.random()*14:162-Math.random()*14;k.style.top=y0+'px';k.style.left=(zlava?-160:550)+'px';k.style.transform=`rotate(${ang}deg)`;
-  const d=ang*Math.PI/180;gsap.to(k,{x:Math.cos(d)*760,y:Math.sin(d)*760,duration:1.4+Math.random(),ease:'none',onComplete:()=>k.remove()});
+  const PX=PCX(),y0=40+Math.random()*(300+PX*.9),zlava=Math.random()<.5,ang=zlava?18+Math.random()*14:162-Math.random()*14;k.style.top=y0+'px';k.style.left=(zlava?-160-PX:550+PX)+'px';k.style.transform=`rotate(${ang}deg)`;
+  const d=ang*Math.PI/180;gsap.to(k,{x:Math.cos(d)*(760+2*PX),y:Math.sin(d)*(760+2*PX),duration:1.4+Math.random(),ease:'none',onComplete:()=>k.remove()});
   gsap.fromTo(k,{opacity:0},{opacity:1,duration:.3})}
  setTimeout(kometa,5000+Math.random()*7000)}
 setTimeout(kometa,2500);
@@ -1455,9 +1460,9 @@ setTimeout(kometa,2500);
  const T=30000,t00=performance.now();let last=0;
  function krok(now){requestAnimationFrame(krok);if(cur!==0||now-last<(NAST.lite?250:50))return;last=now;
   const th=((now-t00)%T)/T*2*Math.PI-0.12,s=Math.sin(th);
-  const X=195-250*Math.cos(th),Y=560-430*s;sl.style.left=(X-54)+'px';sl.style.top=(Y-54)+'px';
+  const X=195-(250+PCX())*Math.cos(th),Y=560-430*s;sl.style.left=(X-54)+'px';sl.style.top=(Y-54)+'px';
   const den=Math.max(0,Math.min(1,s*1.6+.2));wrap.style.setProperty('--noc',Math.max(0,Math.min(1,(.75-den)*2)).toFixed(2));
-  obl.style.background=`radial-gradient(circle at ${X+600}px ${Y+1000}px,rgba(255,190,90,${.28*den}) 0,rgba(255,140,60,${.12*den}) 160px,rgba(0,0,0,0) 360px),rgba(2,0,12,${.45*(1-den)})`;
+  obl.style.background=`radial-gradient(circle at ${X+2200}px ${Y+1000}px,rgba(255,190,90,${.28*den}) 0,rgba(255,140,60,${.12*den}) 160px,rgba(0,0,0,0) 360px),rgba(2,0,12,${.45*(1-den)})`;
   const f=`brightness(${(.55+.4*den).toFixed(2)})`;mes.style.filter=f;vz.forEach(e=>e.style.filter=f);rk.style.filter=`brightness(${(.7+.35*den).toFixed(2)})`;
   const r=zem.getBoundingClientRect(),W=wrap.getBoundingClientRect(),sc=W.width/390;
   const ex=(r.left-W.left)/sc+r.width/sc/2,ey=(r.top-W.top)/sc+r.height/sc/2;let vx=X-ex,vy=Y-ey;const L=Math.hypot(vx,vy)||1;vx/=L;vy/=L;
@@ -1490,17 +1495,28 @@ obnovUvod();obnovChalupu();ukaz(0);nastUloz();if(!localStorage.getItem('mapofka-
 ogCheck();
 if(STATS_URL&&/^https?:$/.test(location.protocol)&&!/claude|localhost|127\.0\.0\.1|anthropic/i.test(location.hostname)){const sc=document.createElement('script');sc.async=true;sc.dataset.goatcounter=STATS_URL;sc.src='https://gc.zgo.at/count.js';document.head.appendChild(sc)}
 })();
-</script><script>/* PC: pristátie cez celú obrazovku */
+</script><script>/* pristátie: scéna sa dokreslí do celej obrazovky (PC aj mobil) */
 (function(){try{const S=document.querySelector('#s7');if(!S)return;
-const bg=document.createElement('div');bg.id='landBg';bg.style.cssText='position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .5s ease';document.body.insertBefore(bg,document.body.firstChild);
-function farba(){if(!document.body.classList.contains('pcOn')||!S.classList.contains('on')){bg.style.opacity=0;document.body.classList.remove('landOn');return}
-const cv=S.querySelector('.pustT'),sc=S.querySelector('.scenaT');if(!cv||!sc)return;
-const r=cv.getBoundingClientRect();if(r.height<50)return;
-try{const x=cv.getContext('2d').getImageData(0,0,2,cv.height).data,st=[];
-for(let y=0;y<cv.height;y+=3){const i=y*8;st.push('rgb('+x[i]+','+x[i+1]+','+x[i+2]+') '+Math.round(r.top+y/cv.height*r.height)+'px')}
-const j=(cv.height-1)*8;st.push('rgb('+x[j]+','+x[j+1]+','+x[j+2]+') '+Math.round(r.bottom)+'px');
-bg.style.background='linear-gradient(to bottom,'+st.join(',')+')';bg.style.backgroundColor='rgb('+x[j]+','+x[j+1]+','+x[j+2]+')';bg.style.opacity=1;document.body.classList.add('landOn')}catch(e){bg.style.opacity=0;document.body.classList.remove('landOn')}}
-new MutationObserver(()=>setTimeout(farba,60)).observe(S,{attributes:true,attributeFilter:['class']});window.addEventListener('resize',()=>setTimeout(farba,100));
+const bg=document.createElement('div');bg.id='landBg';bg.style.cssText='position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;overflow:hidden;transition:opacity .5s ease';
+const lc=document.createElement('canvas');lc.style.cssText='position:absolute;image-rendering:pixelated;image-rendering:crisp-edges';bg.appendChild(lc);document.body.insertBefore(bg,document.body.firstChild);
+function farba(){if(!S.classList.contains('on')){bg.style.opacity=0;document.body.classList.remove('landOn');return}
+const cv=S.querySelector('.pustT');if(!cv)return;const r=cv.getBoundingClientRect();if(r.height<50)return;
+if(!S.dataset.sh){S.dataset.sh=1;S.scrollTop=0}
+try{const k=r.width/cv.width,W=Math.ceil(innerWidth/k)+3,H=Math.ceil(innerHeight/k)+3,ox=Math.ceil(r.left/k),oy=Math.ceil(r.top/k);
+if(lc.width!==W)lc.width=W;if(lc.height!==H)lc.height=H;
+lc.style.width=W*k+'px';lc.style.height=H*k+'px';lc.style.left=(r.left-ox*k)+'px';lc.style.top=(r.top-oy*k)+'px';
+const g=lc.getContext('2d');g.imageSmoothingEnabled=false;g.clearRect(0,0,W,H);
+const cw=cv.width,ch=cv.height;g.drawImage(cv,ox,oy);
+const s0=0,L=14;
+for(let x=ox-1;x>=0;x--){const t=ox-1-x,m=t%(2*L),sx=s0+(m<L?m:2*L-1-m);g.drawImage(cv,sx,0,1,ch,x,oy,1,ch)}
+for(let x=ox+cw;x<W;x++){const t=x-ox-cw,m=t%(2*L),sx=s0+(m<L?m:2*L-1-m);g.drawImage(cv,sx,0,1,ch,x,oy,1,ch)}
+for(let y=oy-1;y>=0;y--)g.drawImage(lc,0,oy,W,1,0,y,W,1);
+const by=oy+ch,B=40;
+for(let y=by;y<H;y++){const t=y-by,m=t%(2*B),sy=oy+ch-B+(m<B?m:2*B-1-m);g.drawImage(lc,0,sy,W,1,0,y,W,1)}
+bg.style.opacity=1;document.body.classList.add('landOn')}catch(e){bg.style.opacity=0;document.body.classList.remove('landOn')}
+let z=S.querySelector('.zemT');if(!z){z=document.createElement('div');z.className='zemT';S.appendChild(z)}
+if(!S.dataset.sc){S.dataset.sc=1;let q=0;S.addEventListener('scroll',()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;farba()})},{passive:true})}}
+new MutationObserver(()=>{if(!S.classList.contains('on'))delete S.dataset.sh;setTimeout(farba,60)}).observe(S,{attributes:true,attributeFilter:['class']});window.addEventListener('resize',()=>setTimeout(farba,100));
 }catch(e){}})();</script>
 <script>/* PC: pohyblivé hviezdy cez celú obrazovku počas letu */
 (function(){try{const S=document.querySelector('#s3');if(!S)return;
@@ -1512,4 +1528,5 @@ d.querySelector('.n').style.backgroundImage=b.style.backgroundImage;d.querySelec
 function upd(){if(!ok)tex();d.classList.toggle('on',S.classList.contains('on'))}
 new MutationObserver(()=>setTimeout(upd,30)).observe(S,{attributes:true,attributeFilter:['class']});setTimeout(upd,500);
 }catch(e){}})();</script>
+<script>(function(){function m(){const w=document.querySelector('#wrap');if(!w)return;const sc=w.getBoundingClientRect().width/390;document.documentElement.style.setProperty('--pcmw',Math.round(Math.max(790,innerWidth/sc*1.5))+'px')}m();addEventListener('resize',m);setTimeout(m,300);setTimeout(m,1500)})();</script>
 </body></html>
