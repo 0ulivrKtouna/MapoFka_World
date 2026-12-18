@@ -428,8 +428,6 @@ body.fullBg #s0.tel{background:transparent!important}
 body.fullBg #wrap{box-shadow:none!important}
 body.fullBg #s0 .hviezdy{display:none!important}
 
-body.pcOn #s0 .rk-mesiac::before{display:none!important}
-body.pcOn .slnkoD{display:none!important}
 body.pcOn #s0 .logo-t{transform:translateX(calc(-1*var(--ex)))}
 body.pcOn #s0 .ikT,body.pcOn #s0 .chipT{transform:translateX(var(--ex))}
 
@@ -708,7 +706,7 @@ function pripravKrajinu(K){CIEL=K;Q=SADY[K].map(o=>({q:o.q,a:o.a,o:zamiesaj([o.a
 let zvuk=false,qi=0,ok=[],pts=0,t0=0,tStart=0,pokus=0,timer=null,tLet=null;
 const $=s=>document.querySelector(s);
 const wrap=$('#wrap');
-const PC_LAYOUT=false; // PC rozloženie je hotové, ale vypnuté (spúšťame mobil); zapnúť = true
+const PC_LAYOUT=true; // PC rozloženie je hotové, ale vypnuté (spúšťame mobil); zapnúť = true
 const SAFE=document.createElement('div');SAFE.style.cssText='position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)';document.body.appendChild(SAFE);
 function fit(){const cs=getComputedStyle(SAFE),sT=parseFloat(cs.paddingTop)||0,sB=parseFloat(cs.paddingBottom)||0,aH=Math.max(200,innerHeight-sT-Math.max(sB,10));wrap.style.top=(sT+aH/2)+'px';const s=Math.min(innerWidth/390,aH/844);let Wl=390;if(innerWidth<700)Wl=Math.max(390,Math.min(500,innerWidth/s));wrap.style.width=Wl+'px';document.documentElement.style.setProperty('--wl',Wl+'px');wrap.style.transform=`translate(-50%,-50%) scale(${s})`;document.documentElement.style.setProperty('--ww',(390*s)+'px');document.documentElement.style.setProperty('--ex',(((innerWidth-390*s)/2-36)/s)+'px');document.body.classList.add('fullBg');document.body.classList.toggle('pcOn',PC_LAYOUT&&innerWidth>390*s+2*340)}
 addEventListener('resize',fit);fit();
