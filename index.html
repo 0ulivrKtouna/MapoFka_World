@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>MAPOFKA – World</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en"><head><meta charset="utf-8"><title>MAPOFKA – World</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MAPOFKA"><meta name="theme-color" content="#0d0820">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Rubik:wght@400;500;700&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--t:#0d0820;--f:#1a1033;--f2:#221544;--o:#3d2a70;--j:#ffb84d;--jt:#a8571a;--r:#e0483e;--x:#f4ead2;--m:#d9cdf2;--z:#2f6a3a;--zo:#4a8f4f;--a:#2b2238;--p:'Pixelify Sans',monospace}
@@ -445,6 +445,8 @@ body.pcOn #s0 .ikT,body.pcOn #s0 .chipT{transform:translateX(var(--ex))}
 .ogL{max-height:112px;overflow:auto;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:0 6px;width:100%}
 .ogL i{font:500 14px Rubik,sans-serif;font-style:normal;color:#f4ead2;background:#1a1033;border:2px solid #3d2a70;padding:2px 7px}
 #s9 .ogSl{cursor:pointer!important}
+#wrap .tel{width:var(--wl,390px)}
+#wrap .tel.ab{width:390px;left:calc((var(--wl,390px) - 390px)/2)!important}
 .nocD{filter:none!important;z-index:1!important;pointer-events:none}
 #s0 .gl.mala{z-index:1!important;top:236px!important}
 .slnkoD{position:absolute!important;left:0;top:0;width:108px;height:108px;image-rendering:pixelated;z-index:0!important;filter:drop-shadow(0 0 18px #ffb84d) drop-shadow(0 0 40px rgba(255,138,61,.6));pointer-events:none}
@@ -714,7 +716,8 @@ let zvuk=false,qi=0,ok=[],pts=0,t0=0,tStart=0,pokus=0,timer=null,tLet=null;
 const $=s=>document.querySelector(s);
 const wrap=$('#wrap');
 const PC_LAYOUT=false; // PC rozloženie je hotové, ale vypnuté (spúšťame mobil); zapnúť = true
-function fit(){const s=Math.min(innerWidth/390,innerHeight/844);wrap.style.transform=`translate(-50%,-50%) scale(${s})`;document.documentElement.style.setProperty('--ww',(390*s)+'px');document.documentElement.style.setProperty('--ex',(((innerWidth-390*s)/2-36)/s)+'px');document.body.classList.add('fullBg');document.body.classList.toggle('pcOn',PC_LAYOUT&&innerWidth>390*s+2*340)}
+const SAFE=document.createElement('div');SAFE.style.cssText='position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)';document.body.appendChild(SAFE);
+function fit(){const cs=getComputedStyle(SAFE),sT=parseFloat(cs.paddingTop)||0,sB=parseFloat(cs.paddingBottom)||0,aH=Math.max(200,innerHeight-sT-sB);wrap.style.top=(sT+aH/2)+'px';const s=Math.min(innerWidth/390,aH/844);let Wl=390;if(innerWidth<700)Wl=Math.max(390,Math.min(500,innerWidth/s));wrap.style.width=Wl+'px';document.documentElement.style.setProperty('--wl',Wl+'px');wrap.style.transform=`translate(-50%,-50%) scale(${s})`;document.documentElement.style.setProperty('--ww',(390*s)+'px');document.documentElement.style.setProperty('--ex',(((innerWidth-390*s)/2-36)/s)+'px');document.body.classList.add('fullBg');document.body.classList.toggle('pcOn',PC_LAYOUT&&innerWidth>390*s+2*340)}
 addEventListener('resize',fit);fit();
 const A={};
 const hraj=k=>{if(!zvuk)return;try{A[k].currentTime=0;A[k].play()}catch(e){}};
@@ -723,6 +726,8 @@ let ac;function pip(f,d=.08,typ='square',v=.08){if(!zvuk)return;ac=ac||new Audio
 const dobre=()=>{pip(660,.08);setTimeout(()=>pip(990,.12),80)},zle=()=>pip(140,.25,'sawtooth',.06),boostZ=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>pip(f,.1),i*60));
 $('#zvuk').onclick=()=>{zvuk=!zvuk;$('#zvuk').textContent=zvuk?'SOUND ON':'SOUND OFF';if(!zvuk)Object.values(A).forEach(a=>a.pause());else if(cur==3||cur==4)A.let.play()};
 let cur=0;
+if(location.hash=='#dbg')window.__ukaz=i=>ukaz(i);
+document.querySelectorAll('#s0,#s1,#s2,#s5,#s6,#s7,#s8,#s9,#s10').forEach(e=>e.classList.add('ab'));
 function ukaz(i){document.body.dataset.scr=i;document.querySelectorAll('#wrap .tel').forEach(s=>s.classList.remove('on'));const s=$('#s'+i);s.classList.add('on');
  // restart CSS animations
  s.querySelectorAll('*').forEach(e=>{if(e.classList.contains('prudD')||e.classList.contains('mala2'))return;if(getComputedStyle(e).animationName!='none'){e.style.animation='none';e.offsetHeight;e.style.animation=''}});cur=i}
