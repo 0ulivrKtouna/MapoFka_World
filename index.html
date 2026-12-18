@@ -409,7 +409,8 @@ body.pcOn .pcR{right:36px}
 .pcK:last-child{border-bottom:0}.pcK span{color:#d9cdf2;font-size:16px}.pcK b{font:700 24px 'Pixelify Sans',sans-serif;color:#ffb84d}
 .pcN.on b{color:#4ade80}
 html,body{background:#05030f!important}
-body.fullBg::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-color:#0d0820;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#ffe08a 1px,transparent 1.5px),radial-gradient(#9fc3dd 1.2px,transparent 1.7px),radial-gradient(ellipse at 12% 30%,rgba(120,70,190,.30),transparent 50%),radial-gradient(ellipse at 88% 24%,rgba(50,110,200,.22),transparent 50%),radial-gradient(ellipse at 6% 58%,rgba(255,150,60,.16),transparent 40%);background-size:53px 47px,71px 89px,97px 61px,100% 100%,100% 100%,100% 100%;background-position:7px 11px,31px 5px,13px 37px,0 0,0 0,0 0;opacity:1;animation:drift 120s linear infinite}
+body.fullBg::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-color:#0d0820;background-image:radial-gradient(ellipse at 12% 30%,rgba(120,70,190,.30),transparent 50%),radial-gradient(ellipse at 88% 24%,rgba(50,110,200,.22),transparent 50%),radial-gradient(ellipse at 6% 58%,rgba(255,150,60,.16),transparent 40%)}
+#bgS{display:none}body.fullBg #bgS{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;background-size:400px 400px;animation:drift 120s linear infinite}
 
 html{background:#0d0820!important}body{background:transparent!important}
 .pcMoon{display:none}
@@ -424,10 +425,10 @@ body.pcOn #s0 .gl.mala{translate:105px 22px}
 body.pcOn #s0 .ovca-mesiac{translate:70px -6px}
 body.fullBg #s0.tel{background:transparent!important}
 body.fullBg #wrap{box-shadow:none!important}
-body.fullBg #s0 .hviezdy{display:none!important}
+body.pcOn #s0 .hviezdy{display:none!important}
 
-body.fullBg #s0 .rk-mesiac::before{display:none!important}
-body.fullBg .slnkoD{display:none!important}
+body.pcOn #s0 .rk-mesiac::before{display:none!important}
+body.pcOn .slnkoD{display:none!important}
 body.pcOn #s0 .logo-t{transform:translateX(calc(-1*var(--ex)))}
 body.pcOn #s0 .ikT,body.pcOn #s0 .chipT{transform:translateX(var(--ex))}
 
@@ -450,7 +451,7 @@ body.pcOn #s0 .ikT,body.pcOn #s0 .chipT{transform:translateX(var(--ex))}
 .nocD{filter:none!important;z-index:1!important;pointer-events:none}
 #s0 .gl.mala{z-index:1!important;top:236px!important}
 .slnkoD{position:absolute!important;left:0;top:0;width:108px;height:108px;image-rendering:pixelated;z-index:0!important;filter:drop-shadow(0 0 18px #ffb84d) drop-shadow(0 0 40px rgba(255,138,61,.6));pointer-events:none}
-.oblD{position:absolute!important;inset:0;z-index:0!important;pointer-events:none}
+.oblD{position:absolute!important;inset:-1000px -600px;z-index:0!important;pointer-events:none}
 #s0 .mesiac{z-index:0!important}
 
 #s4 .karta,#s4 .krajiny,#s4 .btn,#s4 .stopy,#s4 .lista{transition:opacity .6s,transform .6s}
@@ -1419,6 +1420,7 @@ const hvTex=(W,n,big,neb)=>{const c=document.createElement('canvas');c.width=c.h
  return c.toDataURL()};
 const TEX={far:hvTex(400,260,.06,true),near:hvTex(500,70,.35,false)};
 document.querySelectorAll('.hviezdy').forEach(e=>{e.style.backgroundImage=`url(${TEX.far})`;e.style.backgroundSize='400px 400px';e.style.opacity=1});
+{const bs=document.createElement('div');bs.id='bgS';bs.style.backgroundImage=`url(${TEX.far})`;document.body.insertBefore(bs,document.body.firstChild.nextSibling||null)}
 {const bg=document.createElement('div');bg.id='bgD';bg.innerHTML='<div class="prudD"></div><div class="prudD p2"></div>';document.body.prepend(bg)}
 document.querySelectorAll('.prudD').forEach(e=>{const p2=e.classList.contains('p2');e.style.backgroundImage=`url(${p2?TEX.near:TEX.far})`;e.style.backgroundSize=p2?'500px 500px':'400px 400px';e.style.backgroundPosition='0 0'});
 document.querySelectorAll('.tel').forEach(t=>{const m=document.createElement('div');m.className='blikD';t.prepend(m)});
@@ -1447,7 +1449,7 @@ setTimeout(kometa,2500);
   const th=((now-t00)%T)/T*2*Math.PI-0.12,s=Math.sin(th);
   const X=195-250*Math.cos(th),Y=560-430*s;sl.style.left=(X-54)+'px';sl.style.top=(Y-54)+'px';
   const den=Math.max(0,Math.min(1,s*1.6+.2));wrap.style.setProperty('--noc',Math.max(0,Math.min(1,(.75-den)*2)).toFixed(2));
-  obl.style.background=`radial-gradient(circle at ${X}px ${Y}px,rgba(255,190,90,${.28*den}) 0,rgba(255,140,60,${.12*den}) 160px,rgba(0,0,0,0) 360px),rgba(2,0,12,${.45*(1-den)})`;
+  obl.style.background=`radial-gradient(circle at ${X+600}px ${Y+1000}px,rgba(255,190,90,${.28*den}) 0,rgba(255,140,60,${.12*den}) 160px,rgba(0,0,0,0) 360px),rgba(2,0,12,${.45*(1-den)})`;
   const f=`brightness(${(.55+.4*den).toFixed(2)})`;mes.style.filter=f;vz.forEach(e=>e.style.filter=f);rk.style.filter=`brightness(${(.7+.35*den).toFixed(2)})`;
   const r=zem.getBoundingClientRect(),W=wrap.getBoundingClientRect(),sc=W.width/390;
   const ex=(r.left-W.left)/sc+r.width/sc/2,ey=(r.top-W.top)/sc+r.height/sc/2;let vx=X-ex,vy=Y-ey;const L=Math.hypot(vx,vy)||1;vx/=L;vy/=L;
