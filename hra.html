@@ -410,6 +410,10 @@ body.landOn #bgD,body.landOn #bgS,body.landOn .pcMoon,body.landOn .slnkoD,body.l
 body.pcOn .pcMoon{display:none!important}
 body.pcOn .prudD{inset:-200px -900px!important;will-change:transform;backface-visibility:hidden}
 body.pcOn .blikD{inset:0 -900px!important}
+body.pcOn #wrap p.q{font-size:27px!important;line-height:1.3!important}
+body.pcOn #wrap .moz div,body.pcOn #wrap .krajiny>div:not(.navrhD):not(.zleD){font-size:27px!important;min-height:86px}
+body.pcOn .vstupD{min-height:68px}body.pcOn .vstupD input{font-size:26px!important}
+body.pcOn .navrhD span{min-height:58px;font-size:23px!important}
 body.pcOn #s0{overflow:visible!important;background:transparent!important}
 body.pcOn .pcL{left:36px}
 body.pcOn .pcR{right:36px}
@@ -1496,5 +1500,15 @@ for(let y=0;y<cv.height;y+=3){const i=y*8;st.push('rgb('+x[i]+','+x[i+1]+','+x[i
 const j=(cv.height-1)*8;st.push('rgb('+x[j]+','+x[j+1]+','+x[j+2]+') '+Math.round(r.bottom)+'px');
 bg.style.background='linear-gradient(to bottom,'+st.join(',')+')';bg.style.backgroundColor='rgb('+x[j]+','+x[j+1]+','+x[j+2]+')';bg.style.opacity=1;document.body.classList.add('landOn')}catch(e){bg.style.opacity=0;document.body.classList.remove('landOn')}}
 new MutationObserver(()=>setTimeout(farba,60)).observe(S,{attributes:true,attributeFilter:['class']});window.addEventListener('resize',()=>setTimeout(farba,100));
+}catch(e){}})();</script>
+<script>/* PC: pohyblivé hviezdy cez celú obrazovku počas letu */
+(function(){try{const S=document.querySelector('#s3');if(!S)return;
+const st=document.createElement('style');st.textContent='#pcSt{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .5s;display:none}body.pcOn #pcSt{display:block}body.pcOn #pcSt.on{opacity:1}#pcSt i{position:absolute;inset:0;background-repeat:repeat;will-change:background-position}#pcSt i.f{animation:pcF 5s linear infinite}#pcSt i.n{animation:pcN 2.6s linear infinite}@keyframes pcF{to{background-position:0 400px}}@keyframes pcN{to{background-position:0 500px}}body.pcOn #s3 .prudD{display:none!important}';document.head.appendChild(st);
+const d=document.createElement('div');d.id='pcSt';d.innerHTML='<i class="f"></i><i class="n"></i>';document.body.insertBefore(d,document.body.firstChild);
+let ok=0;function tex(){const a=S.querySelector('.prudD:not(.p2)'),b=S.querySelector('.prudD.p2');if(!a||!b||!a.style.backgroundImage)return;
+d.querySelector('.f').style.backgroundImage=a.style.backgroundImage;d.querySelector('.f').style.backgroundSize='400px 400px';
+d.querySelector('.n').style.backgroundImage=b.style.backgroundImage;d.querySelector('.n').style.backgroundSize='500px 500px';ok=1}
+function upd(){if(!ok)tex();d.classList.toggle('on',S.classList.contains('on'))}
+new MutationObserver(()=>setTimeout(upd,30)).observe(S,{attributes:true,attributeFilter:['class']});setTimeout(upd,500);
 }catch(e){}})();</script>
 </body></html>
