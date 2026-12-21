@@ -9,7 +9,7 @@ for m in re.finditer(r'<script(?![^>]*\ssrc=)[^>]*>(.*?)</script>',h,re.S):
     d=base64.b64encode(hashlib.sha256(m.group(1).encode('utf-8')).digest()).decode()
     if "'sha256-%s'"%d not in hs:hs.append("'sha256-%s'"%d)
 csp=("default-src 'none'; script-src 'self' https://gc.zgo.at "+' '.join(hs)+"; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
- "font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://mapofka-world.goatcounter.com; media-src 'none'; connect-src 'self' https://mapofka-world.goatcounter.com; "
+ "font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://mapofka2.goatcounter.com; media-src 'none'; connect-src 'self' https://mapofka2.goatcounter.com; "
  "manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests")
 meta='<meta http-equiv="Content-Security-Policy" content="%s">'%csp
 h=h.replace('<meta charset="utf-8">','<meta charset="utf-8">'+meta,1)
