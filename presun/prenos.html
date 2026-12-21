@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MAPOFKA – World</title>
+<meta name="robots" content="noindex">
+<style>body{margin:0;background:#0d0820;color:#f4ead2;font:16px/1.4 sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center}a{color:#ffb84d}</style></head>
+<body><p>MAPOFKA has moved.<br><a id="dalej" href="https://0ulivrktouna.github.io/MapoFka_World/">Continue ▶</a></p>
+<script>
+/* Presun na novu adresu: zoberie ulozeny postup z tejto adresy (svet + slovenska hra pre OG bonus) a posle ho v hashi. Nic nemaze. */
+(function(){var CIEL='https://0ulivrktouna.github.io/MapoFka_World/',d={};
+try{['mapofka-world','mapofka-stat','mapofka-videl'].forEach(function(k){var v=localStorage.getItem(k);if(v!=null&&v.length<20000)d[k]=v})}catch(e){}
+var q=location.search||'',u=CIEL+q+(Object.keys(d).length?'#prenos='+encodeURIComponent(JSON.stringify(d)):'');
+document.getElementById('dalej').href=u;location.replace(u)})();
+</script></body></html>

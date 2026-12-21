@@ -1,0 +1,8 @@
+# Hra sa presunula na GitHub Pages. Netlify uz len presuva hracov (aj s ich postupom).
+[build]
+  publish = "presun"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
