@@ -1,0 +1,2 @@
+/* kontrola mena: dĺžka a znaky; zakázané slová posudzuje server */
+window.SLOVA={DLZKA:{partia:[3,20],prezyvka:[2,12]},over(v,druh){const L=this.DLZKA[druh],text=String(v).normalize('NFC').replace(/ +/g,' ').trim(),n=[...text].length,z=d=>({ok:false,text:'',dovod:d});return !L||n<L[0]||n>L[1]?z('dlzka'):!/^[A-Za-zÀ-ÖØ-öø-ž0-9 ]+$/.test(text)||!/[A-Za-zÀ-ž]/.test(text)?z('znaky'):{ok:true,text,dovod:''}}};
