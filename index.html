@@ -556,7 +556,12 @@ body.pcOn .msT .pult{margin-bottom:4px}body.pcOn .msT .obr{height:100%;display:f
 body.pcOn .msT .dv{flex-direction:column;justify-content:center;text-align:center;gap:8px}body.pcOn .msT .dv .n{font-size:36px}body.pcOn .msT>.btn{min-height:62px;font-size:21px!important;margin-top:4px!important}
 /* Moon Hut: mapa je len dekorácia, veľká mapa sa otvára z MY STATS */
 .huM,#s9 .zbG{pointer-events:none;cursor:default}#s9 .zbTap{display:none!important}
-body.pcOn .msT .med{display:grid;grid-template-columns:repeat(5,46px);justify-content:space-between;gap:8px 4px}
+body.pcOn .msT .med{display:grid;grid-template-columns:repeat(5,54px);justify-content:space-between;gap:10px 4px}
+/* Safari: SVG bez pevnej veľkosti sa v mriežke roztiahne, mapa v tlačidle sa vycentruje s prázdnym miestom */
+.msT .med svg{aspect-ratio:1;align-self:flex-start}
+body.pcOn .msT .med svg{flex:none;width:54px;height:54px}
+body.pcOn .msT .map{display:flex;flex-direction:column;justify-content:space-between}
+body.pcOn .msT .map canvas,body.pcOn .msT .map .hd{flex:none;width:100%}
 </style></head><body>
 <script>/* zachytenie chyby: ak sa hra nespusti, ukaze dovod namiesto prazdnej obrazovky */
 window.__chyby=[];addEventListener('error',function(e){__chyby.push((e.message||'chyba')+' @'+String(e.filename||'').split('/').pop()+':'+e.lineno+':'+e.colno)});
