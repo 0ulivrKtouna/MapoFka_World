@@ -32,7 +32,7 @@ const st=document.createElement('style');st.textContent=`
 body.socAon.pmDole #s0 .mesiac{top:560px!important}body.socAon.pmDole #s0 .nocX{translate:0 46px}body.socAon.pmDole #s0 .platN{translate:0 12px}
 #s0:not(.odpal) .mesiac{transition:top .35s ease-out}
 #s11 .mojT{display:none}
-#s0 .menoR{position:absolute;right:0;top:calc(100% + 7px);display:flex;align-items:center;gap:7px;max-width:190px;min-height:34px;padding:2px 9px 2px 6px;background:rgba(5,13,29,.9);border:2px solid #39d0ff;color:#e8fbff;font:800 15px/1.1 Rubik,sans-serif;cursor:pointer;z-index:3}#s0 .menoR[hidden]{display:none}body.pcOn #s0 .menoR{transform:translateX(var(--ex))}#s0 .menoR svg{width:36px;height:auto;display:block}#s0 .menoR span{white-space:nowrap}#s0 .menoR:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#s0 .menoR{position:absolute;right:0;top:calc(100% + 7px);display:flex;align-items:center;gap:7px;max-width:190px;min-height:34px;padding:2px 9px 2px 6px;background:rgba(5,13,29,.9);border:2px solid #39d0ff;color:#e8fbff;font:800 15px/1.1 Rubik,sans-serif;cursor:pointer;z-index:3}#s0 .menoR[hidden]{display:none}#s0 .menoR.si{border-color:#ffb84d;background:rgba(42,24,10,.94);padding:5px 10px;min-height:44px}#s0 .menoR.si span{font:600 12.5px/1.25 Rubik,sans-serif;color:#ffe9c4;text-align:center}#s0 .menoR.si b{display:block;font:800 16px/1.15 Rubik,sans-serif;letter-spacing:.6px;color:#ffb84d}body.pcOn #s0 .menoR{transform:translateX(var(--ex))}#s0 .menoR svg{width:36px;height:auto;display:block}#s0 .menoR span{white-space:nowrap}#s0 .menoR:focus-visible{outline:3px solid #fff;outline-offset:2px}
 /* rebríček v ľavom paneli na PC, v štýle FLIGHT LOG */
 body.pcOn .pcL:has(.ltT){background:repeating-linear-gradient(rgba(60,200,255,.05) 0 2px,transparent 2px 4px),rgba(5,13,29,.94);border-color:#39d0ff;box-shadow:0 0 18px rgba(57,208,255,.45);padding:22px 20px}
 body.pcOn .pcL .ltT p{margin:0}body.pcOn .pcL .ltT .ltD{font:800 14px Orbitron,Rubik,sans-serif;letter-spacing:.14em;color:#9fdcf2;margin:2px 0 10px}
@@ -101,8 +101,9 @@ const topKresli=()=>{const T=PL&&PL.querySelector('.ltT');if(!T||!window.MULTI||
 T.innerHTML='<p class="pcT">TOP SHEEP</p><p class="ltD">TODAY</p>'+l.map(x=>'<div class="ltR'+(x.ja?' ja':'')+' m'+x.por+'"><i>'+x.por+'</i>'+x.o+'<span>'+ESC(x.p)+(x.pc?CIP:'')+'</span><b>'+x.b.toLocaleString('en')+'</b></div>').join('')+(d.ver&&ja?'':'<p class="ltJ">'+(d.b?'Your points: <b>'+d.b.toLocaleString('en')+'</b>':'Play SINGLE to score')+'</p>')+'<button type="button" data-a="scores" class="ltB">ALL SCORES ▶\uFE0E</button>'};
 /* meno hráča pod SCORES v rohu, keď si vytvorí ovečku; ťuknutie otvorí rebríček */
 const LI=document.querySelector('#s0 .lista'),MN=document.createElement('button');MN.type='button';MN.className='menoR';MN.dataset.a='scores';MN.hidden=true;if(LI)LI.appendChild(MN);
-const menoKresli=()=>{const j=window.MULTI&&MULTI.ja&&MULTI.ja();MN.hidden=!j;if(j){MN.innerHTML=j.o+'<span>'+ESC(j.p)+'</span>';MN.setAttribute('aria-label',j.p+', open scores')}};
-addEventListener('mapofka-top',()=>{topKresli();menoKresli()});menoKresli();
+const menoKresli=()=>{const j=window.MULTI&&MULTI.ja&&MULTI.ja();MN.hidden=!window.MULTI;MN.classList.toggle('si',!j);if(!j){MN.removeAttribute('data-a');MN.innerHTML='<span><b>SIGN IN</b>to save your points</span>';MN.setAttribute('aria-label','Sign in to save your points')}else{MN.dataset.a='scores';MN.innerHTML=j.o+'<span>'+ESC(j.p)+'</span>';MN.setAttribute('aria-label',j.p+', open scores')}};
+/* bez ovečky: výzva SIGN IN otvorí vytvorenie ovečky (bez e-mailu a hesla) alebo záložný kód */
+MN.addEventListener('click',e=>{if(MN.classList.contains('si')){e.stopPropagation();MULTI.otvor('ucet')}});addEventListener('mapofka-top',()=>{topKresli();menoKresli()});menoKresli();
 function kresli(){
  if(PL)PL.innerHTML=V==='C'&&vid!=='s'?PL1:PL0;topKresli();
  K.classList.toggle('pmTab',V==='B');document.body.classList.toggle('pmHi',V==='B');document.body.classList.toggle('pmDole',V==='C'&&vid!=='s');SP.hidden=V==='B'||vid!=='s';if(FU)FU.hidden=!SP.hidden;T.innerHTML='';
